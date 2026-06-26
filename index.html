@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheikh | Researcher & Faculty — BIGD, BRAC University</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Token System ──────────────────────────────────────────── */
+  :root {
+    --ink:        #1a1a1a;
+    --ink-mid:    #4a4a4a;
+    --ink-light:  #7a7a7a;
+    --paper:      #f8f6f1;
+    --paper-warm: #f0ede6;
+    --accent:     #2c5f8a;       /* archival teal-blue — policy & ocean data */
+    --accent-low: #e8f0f7;
+    --rule:       #d8d4cc;
+    --gold:       #b8860b;       /* document gold for highlights */
+    --serif:      'Libre Baskerville', Georgia, serif;
+    --sans:       'Inter', system-ui, sans-serif;
+    --mono:       'JetBrains Mono', monospace;
+    --max-w:      1100px;
+    --col-gap:    clamp(2rem, 5vw, 5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Navigation ──────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,246,241,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 clamp(1.5rem, 5vw, 3rem);
+  }
+  .nav-inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: var(--serif);
+    font-size: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── Hero ─────────────────────────────────────────────────── */
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 80px;
+    padding-left: clamp(1.5rem, 5vw, 3rem);
+    padding-right: clamp(1.5rem, 5vw, 3rem);
+    max-width: var(--max-w);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--col-gap);
+    align-items: start;
+  }
+  .hero-text {}
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--ink-mid);
+    max-width: 560px;
+    margin-bottom: 2rem;
+    line-height: 1.75;
+  }
+  .hero-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.4rem;
+  }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    background: var(--accent-low);
+    color: var(--accent);
+    border: 1px solid #c5d9ec;
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #1f4a6e; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+  }
+  .btn-secondary:hover { background: var(--accent-low); }
+
+  /* Hero photo card */
+  .hero-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--rule);
+    padding: 2rem;
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px; right: -6px; bottom: -6px;
+    border: 1px solid var(--rule);
+    z-index: -1;
+  }
+  .photo-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #d4e4f0 0%, #c0d4e8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-placeholder svg {
+    width: 64px; height: 64px; opacity: 0.4;
+  }
+  .photo-placeholder .photo-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+  }
+  .card-name {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .card-title {
+    font-size: 0.78rem;
+    color: var(--ink-mid);
+    line-height: 1.5;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .card-contact { display: flex; flex-direction: column; gap: 0.4rem; }
+  .card-contact a {
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .card-contact a:hover { text-decoration: underline; }
+
+  /* ── Section base ────────────────────────────────────────── */
+  section {
+    padding: 80px clamp(1.5rem, 5vw, 3rem);
+    border-top: 1px solid var(--rule);
+  }
+  .section-inner { max-width: var(--max-w); margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+    color: var(--ink);
+  }
+
+  /* ── About ───────────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--col-gap);
+    align-items: start;
+  }
+  .about-body {
+    font-size: 0.97rem;
+    color: var(--ink-mid);
+    line-height: 1.85;
+  }
+  .about-body p + p { margin-top: 1rem; }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .stat-cell {
+    background: var(--paper);
+    padding: 1.4rem 1.2rem;
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+
+  /* ── Research ────────────────────────────────────────────── */
+  #research { background: var(--paper-warm); }
+  .research-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .research-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 1.6rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .research-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+  }
+  .research-icon {
+    width: 36px; height: 36px;
+    background: var(--accent-low);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+  .research-card h3 {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    color: var(--ink);
+  }
+  .research-card p {
+    font-size: 0.83rem;
+    color: var(--ink-mid);
+    line-height: 1.7;
+  }
+
+  /* ── Publications ────────────────────────────────────────── */
+  .pub-list { display: flex; flex-direction: column; gap: 0; }
+  .pub-item {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+  }
+  .pub-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    padding-top: 0.15rem;
+    letter-spacing: 0.06em;
+  }
+  .pub-content {}
+  .pub-type {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .pub-title {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .pub-venue {
+    font-size: 0.82rem;
+    color: var(--ink-mid);
+    margin-bottom: 0.5rem;
+  }
+  .pub-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pub-link:hover { text-decoration: underline; }
+
+  /* ── Teaching ────────────────────────────────────────────── */
+  #teaching { background: var(--paper-warm); }
+  .teaching-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--col-gap);
+  }
+  .course-list { display: flex; flex-direction: column; gap: 1rem; }
+  .course-item {
+    border-left: 3px solid var(--accent);
+    padding: 0.75rem 1rem;
+    background: var(--paper);
+  }
+  .course-code {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.2rem;
+  }
+  .course-title {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .course-meta {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+  }
+  .philosophy-block {
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+    line-height: 1.85;
+  }
+  .philosophy-block p + p { margin-top: 1rem; }
+  .pull-quote {
+    border-left: 4px solid var(--gold);
+    padding: 1rem 1.2rem;
+    margin: 1.5rem 0;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink);
+    background: #fdf9ef;
+  }
+
+  /* ── CV / Timeline ───────────────────────────────────────── */
+  .timeline { display: flex; flex-direction: column; gap: 0; position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 100px;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: var(--rule);
+  }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 93px;
+    top: 1.85rem;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent);
+  }
+  .tl-date {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-light);
+    padding-top: 0.1rem;
+    text-align: right;
+  }
+  .tl-content {}
+  .tl-title {
+    font-family: var(--serif);
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+  }
+  .tl-org {
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+  }
+  .tl-desc {
+    font-size: 0.8rem;
+    color: var(--ink-mid);
+    line-height: 1.6;
+  }
+
+  /* ── Contact ─────────────────────────────────────────────── */
+  #contact { background: var(--ink); color: var(--paper); }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-label { color: var(--gold); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--col-gap);
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .contact-item-text { font-size: 0.88rem; line-height: 1.6; }
+  .contact-item-text strong { display: block; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .contact-item-text a { color: #a8c4d8; text-decoration: none; }
+  .contact-item-text a:hover { color: #fff; text-decoration: underline; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); }
+  .form-group input, .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--paper);
+    padding: 0.65rem 0.9rem;
+    font-family: var(--sans);
+    font-size: 0.88rem;
+    border-radius: 2px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: rgba(255,255,255,0.4);
+  }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  #contact .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    align-self: flex-start;
+  }
+  #contact .btn-primary:hover { background: #a07700; }
+
+  /* ── Footer ──────────────────────────────────────────────── */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer a:hover { color: #fff; }
+
+  /* ── Signature element: research domain map ──────────────── */
+  .domain-strip {
+    display: flex; gap: 0; overflow: hidden;
+    margin-top: 3rem;
+    border: 1px solid var(--rule);
+  }
+  .domain-block {
+    flex: 1;
+    padding: 1rem 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--paper);
+    line-height: 1.4;
+  }
+  .db-1 { background: #1f4a6e; }
+  .db-2 { background: #2c5f8a; }
+  .db-3 { background: #3a75a8; }
+  .db-4 { background: #4a8bc4; }
+  .db-5 { background: #5a9fd8; }
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-card { max-width: 320px; }
+    .about-grid, .teaching-grid, .contact-grid { grid-template-columns: 1fr; }
+    .research-grid { grid-template-columns: 1fr; }
+    .timeline::before { display: none; }
+    .tl-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .tl-item::before { display: none; }
+    .tl-date { text-align: left; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.72rem; }
+    .domain-strip { flex-wrap: wrap; }
+    .domain-block { min-width: 50%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">Sheikh</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Researcher &amp; Faculty · BIGD, BRAC University</div>
+      <h1>Public Finance,<br>Development &amp;<br>Policy Research</h1>
+      <p class="hero-tagline">
+        I study how governments mobilise, allocate, and account for public resources — and what this means for poverty reduction, social protection, and equitable development in Bangladesh and beyond.
+      </p>
+      <div class="hero-tags">
+        <span class="tag">Public Financial Management</span>
+        <span class="tag">Development Economics</span>
+        <span class="tag">Social Protection</span>
+        <span class="tag">Fiscal Policy</span>
+        <span class="tag">Gender Budgeting</span>
+        <span class="tag">Five-Year Planning</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#publications" class="btn btn-primary">Research &amp; Publications</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+
+      <!-- Signature element: research domain gradient strip -->
+      <div class="domain-strip">
+        <div class="domain-block db-1">Public Finance</div>
+        <div class="domain-block db-2">Development Planning</div>
+        <div class="domain-block db-3">Social Protection</div>
+        <div class="domain-block db-4">Gender Budgeting</div>
+        <div class="domain-block db-5">Macroeconomics</div>
+      </div>
+    </div>
+
+    <!-- Card -->
+    <div class="hero-card">
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="22" r="14" fill="currentColor"/>
+          <path d="M4 58c0-15.464 12.536-28 28-28s28 12.536 28 28" fill="currentColor"/>
+        </svg>
+        <span class="photo-label">Photo</span>
+      </div>
+      <div class="card-name">Sheikh</div>
+      <div class="card-title">
+        Researcher &amp; Faculty<br>
+        BRAC Institute of Governance &amp; Development<br>
+        BRAC University, Dhaka, Bangladesh
+      </div>
+      <div class="card-contact">
+        <a href="mailto:sheikh@bracu.ac.bd">✉ sheikh@bracu.ac.bd</a>
+        <a href="https://bigd.bracu.ac.bd" target="_blank">🌐 bigd.bracu.ac.bd</a>
+        <a href="https://scholar.google.com" target="_blank">📚 Google Scholar</a>
+        <a href="https://orcid.org" target="_blank">🔗 ORCID</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- About -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Background</div>
+    <div class="section-title">About Me</div>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>
+          I am a researcher and faculty member at the BRAC Institute of Governance and Development (BIGD), BRAC University in Dhaka, Bangladesh. My work sits at the intersection of development economics, public financial management, and policy research — asking how fiscal systems can be made more equitable, transparent, and effective.
+        </p>
+        <p>
+          My institutional collaborations include the General Economics Division (GED) of the Bangladesh Planning Commission, the Finance Division of the Ministry of Finance, and various line ministries working on social protection, education, and gender-responsive budgeting. This grounding in real policy environments shapes my analytical approach: critical and interpretive over purely descriptive, always anchored in evidence.
+        </p>
+        <p>
+          I am currently contributing to the preparation of Bangladesh's Ninth Five-Year Plan (9FYP), following earlier work synthesising the country's development planning history from the First Five-Year Plan (1973) through the Eighth (2020–2025). My gender budgeting work examines the Gender Finance Tracking Model (GFTM) and its application in Bangladesh's annual Gender Budget Report.
+        </p>
+        <p>
+          I am also developing an Outcome-Based Education curriculum for the Public Finance course under BIGD's proposed Master of Public Policy (MPP) programme — a programme that aspires to produce the next generation of evidence-informed policy leaders for Bangladesh.
+        </p>
+      </div>
+      <div>
+        <div class="about-stats">
+          <div class="stat-cell">
+            <div class="stat-number">8+</div>
+            <div class="stat-label">Five-Year Plans synthesised for GED</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-number">2</div>
+            <div class="stat-label">Graduate courses taught</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-number">3+</div>
+            <div class="stat-label">Ministries served as commissioned researcher</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-number">MPP</div>
+            <div class="stat-label">Curriculum architect, Public Finance, BIGD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research Areas -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">Focus Areas</div>
+    <div class="section-title">Research Themes</div>
+    <div class="research-grid">
+      <div class="research-card">
+        <div class="research-icon">📊</div>
+        <h3>Public Financial Management</h3>
+        <p>Budget systems, fiscal reporting, PFM reform, and public expenditure analysis — with a focus on Bangladesh's national budget cycle and its implications for service delivery and social outcomes.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🗺️</div>
+        <h3>Development Planning</h3>
+        <p>Analytical and historical review of Bangladesh's Five-Year Plans from independence through the 9FYP era, examining macroeconomic performance, structural transformation, and planning methodologies.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">🛡️</div>
+        <h3>Social Protection Policy</h3>
+        <p>Evaluation of national social security strategies, programme coverage, intergenerational mobility, and the role of social transfers in reducing poverty and inequality in Bangladesh.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">⚖️</div>
+        <h3>Gender-Responsive Budgeting</h3>
+        <p>Methodological work on the Gender Finance Tracking Model (GFTM), gender budget reporting, and the integration of gender equity considerations into national fiscal frameworks.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">📈</div>
+        <h3>Macroeconomic Analysis</h3>
+        <p>GDP growth decomposition, trade and current account dynamics, manufacturing sector performance, FDI trends, and macroeconomic forecasting using models such as MFMOD.</p>
+      </div>
+      <div class="research-card">
+        <div class="research-icon">👔</div>
+        <h3>RMG Sector Economics</h3>
+        <p>Panel econometric analysis of Bangladesh's ready-made garment (RMG) export determinants, using PMG estimators on long-run data (1990–2023) to assess structural drivers of export growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Publications -->
+<section id="publications">
+  <div class="section-inner">
+    <div class="section-label">Scholarly Work</div>
+    <div class="section-title">Selected Publications &amp; Reports</div>
+    <div class="pub-list">
+
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-type">Commissioned Report · GED / Planning Commission</div>
+          <div class="pub-title">Bangladesh's Five-Year Plans: A Synthesis of Development Planning (1FYP–8FYP)</div>
+          <div class="pub-venue">General Economics Division, Bangladesh Planning Commission. Dhaka, Bangladesh.</div>
+          <a href="#" class="pub-link">View Report →</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-type">Government Report · Ministry of Finance</div>
+          <div class="pub-title">Gender Budget Report FY2026-27: Gender Finance Tracking Model (GFTM) — Plain-Language Exposition</div>
+          <div class="pub-venue">Finance Division, Ministry of Finance, Government of Bangladesh. Dhaka, Bangladesh.</div>
+          <a href="#" class="pub-link">View Report →</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-type">Government Report · Finance Division</div>
+          <div class="pub-title">Social Security Budget Report FY2026-27: Journey Towards an Equitable Society</div>
+          <div class="pub-venue">Finance Division, Ministry of Finance, Government of Bangladesh. Dhaka, Bangladesh.</div>
+          <a href="#" class="pub-link">View Report →</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2025</div>
+        <div class="pub-content">
+          <div class="pub-type">Policy Brief</div>
+          <div class="pub-title">Educational Immobility and Intergenerational Inequality in Bangladesh: Evidence from HIES 2022</div>
+          <div class="pub-venue">BRAC Institute of Governance and Development, BRAC University.</div>
+          <a href="#" class="pub-link">View Brief →</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-type">Working Paper</div>
+          <div class="pub-title">RMG Export Determinants in Bangladesh, 1990–2023: A Panel PMG Estimation</div>
+          <div class="pub-venue">BRAC Institute of Governance and Development, BRAC University.</div>
+          <a href="#" class="pub-link">View Paper →</a>
+        </div>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-year">2024</div>
+        <div class="pub-content">
+          <div class="pub-type">Training Material · Finance Division / BIGD</div>
+          <div class="pub-title">MFMOD Training Series: Macroeconomic Modelling, Mechanics, and Forecasting Practice</div>
+          <div class="pub-venue">Three-lecture series delivered to Finance Division officials through BIGD, BRAC University.</div>
+          <a href="#" class="pub-link">View Materials →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Teaching -->
+<section id="teaching">
+  <div class="section-inner">
+    <div class="section-label">Pedagogy</div>
+    <div class="section-title">Teaching</div>
+    <div class="teaching-grid">
+      <div>
+        <h3 style="font-family:var(--serif);font-size:1.05rem;margin-bottom:1.2rem;color:var(--ink-mid);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;font-size:0.8rem;">Current Courses</h3>
+        <div class="course-list">
+          <div class="course-item">
+            <div class="course-code">DEV 300</div>
+            <div class="course-title">Economics and Development</div>
+            <div class="course-meta">Undergraduate · BRAC University</div>
+          </div>
+          <div class="course-item">
+            <div class="course-code">GOV 610</div>
+            <div class="course-title">Budgeting and Management of Public Resources</div>
+            <div class="course-meta">Graduate (MDS) · BIGD, BRAC University</div>
+          </div>
+          <div class="course-item">
+            <div class="course-code">MPP — In Development</div>
+            <div class="course-title">Public Finance</div>
+            <div class="course-meta">Master of Public Policy · BIGD, BRAC University · OBE Curriculum Design</div>
+          </div>
+        </div>
+      </div>
+      <div class="philosophy-block">
+        <h3 style="font-family:var(--serif);font-size:1.05rem;margin-bottom:1.2rem;color:var(--ink-mid);font-weight:400;text-transform:uppercase;letter-spacing:0.06em;font-size:0.8rem;">Teaching Philosophy</h3>
+        <div class="pull-quote">
+          "A budget is a moral document. Teaching public finance means asking students to see numbers not just as fiscal data, but as choices about whose needs are prioritised."
+        </div>
+        <p>
+          My teaching philosophy is rooted in applied, evidence-based learning. I design courses around real policy problems — Bangladesh's budget cycle, the structure of social protection programmes, the macroeconomic challenges facing LDC graduation — so that students develop analytical frameworks they can deploy in professional settings from day one.
+        </p>
+        <p>
+          At the graduate level, I structure courses around Outcome-Based Education (OBE) principles, ensuring that each programme learning outcome maps directly to assessable competencies. I believe that rigorous conceptual grounding and hands-on policy application are not in tension — they are mutually reinforcing.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CV / Timeline -->
+<section id="cv">
+  <div class="section-inner">
+    <div class="section-label">Professional History</div>
+    <div class="section-title">Experience &amp; Education</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date">2023 –<br>Present</div>
+        <div class="tl-content">
+          <div class="tl-title">Researcher &amp; Faculty</div>
+          <div class="tl-org">BRAC Institute of Governance and Development (BIGD), BRAC University · Dhaka</div>
+          <div class="tl-desc">Teaching development economics and public resource management at undergraduate and graduate levels. Conducting commissioned research for GED/Planning Commission, Finance Division, and line ministries. Developing OBE curriculum for the MPP programme's Public Finance course.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2024 –<br>2025</div>
+        <div class="tl-content">
+          <div class="tl-title">Lead Researcher · Bangladesh Five-Year Plans Synthesis</div>
+          <div class="tl-org">General Economics Division, Bangladesh Planning Commission · Dhaka</div>
+          <div class="tl-desc">Produced comprehensive synthesis document covering Bangladesh's development planning history from FY1973 to FY2025, spanning 1FYP through 8FYP and interim strategy documents (NSAPR-I, NSAPR-II).</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2024 –<br>2025</div>
+        <div class="tl-content">
+          <div class="tl-title">Research Consultant · Social Security &amp; Gender Budget Reports</div>
+          <div class="tl-org">Finance Division, Ministry of Finance, Government of Bangladesh · Dhaka</div>
+          <div class="tl-desc">Contributed analytical and editorial content to the Social Security Budget Report FY2026-27 and the Gender Budget Report FY2026-27, including the Gender Finance Tracking Model exposition.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">2024</div>
+        <div class="tl-content">
+          <div class="tl-title">Training Designer &amp; Facilitator · MFMOD Macroeconomic Modelling</div>
+          <div class="tl-org">Finance Division / BIGD, BRAC University · Dhaka</div>
+          <div class="tl-desc">Designed and delivered a three-lecture MFMOD training programme for Finance Division officials, covering macroeconomic modelling concepts, MFMOD mechanics, and forecasting practice.</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Education</div>
+        <div class="tl-content">
+          <div class="tl-title">Graduate Studies · Economics / Development</div>
+          <div class="tl-org">Bangladesh</div>
+          <div class="tl-desc">Specialisation in development economics, macroeconomics, and public finance. Research focus on Bangladesh's fiscal system, social protection, and structural transformation.</div>
+        </div>
+      </div>
+
+    </div>
+    <div style="margin-top:2.5rem;">
+      <a href="#" class="btn btn-primary">Download Full CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <div class="section-title">Contact</div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Address</strong>
+            BRAC Institute of Governance &amp; Development (BIGD)<br>
+            BRAC University, 66 Mohakhali<br>
+            Dhaka 1212, Bangladesh
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <a href="mailto:sheikh@bracu.ac.bd">sheikh@bracu.ac.bd</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📚</div>
+          <div class="contact-item-text">
+            <strong>Academic Profiles</strong>
+            <a href="#">Google Scholar</a> &nbsp;·&nbsp;
+            <a href="#">ORCID</a> &nbsp;·&nbsp;
+            <a href="#">ResearchGate</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-item-text">
+            <strong>Institutional Page</strong>
+            <a href="https://bigd.bracu.ac.bd" target="_blank">bigd.bracu.ac.bd</a>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Research collaboration, speaking, media…">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Your message…"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="alert('Thank you — this demo form does not send messages. Please use the email address above.')">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sheikh · BRAC Institute of Governance and Development · BRAC University, Dhaka &nbsp;|&nbsp; <a href="#">Privacy</a></p>
+</footer>
+
+</body>
+</html>
